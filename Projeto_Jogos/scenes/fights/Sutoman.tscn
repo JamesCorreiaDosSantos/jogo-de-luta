@@ -1,0 +1,803 @@
+[gd_scene load_steps=28 format=2]
+
+[ext_resource path="res://scripts/fights/base_fights.gd" type="Script" id=1]
+[ext_resource path="res://assets/fights/spriteSheets/Sutaman.png" type="Texture" id=2]
+
+[sub_resource type="Animation" id=34]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Rect2( 10, 38, 71, 84 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Collision:shape:extents")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 31.5, 43.4583 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Collision:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, -0.541667 ) ]
+}
+
+[sub_resource type="Animation" id=26]
+resource_name = "backdash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ Rect2( 10, 666, 87, 90 ) ]
+}
+
+[sub_resource type="Animation" id=43]
+resource_name = "block"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ Rect2( 109, 666, 63, 83 ) ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ false ],
+"method": "hitbox_status"
+} ]
+}
+
+[sub_resource type="Animation" id=27]
+resource_name = "damage"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Rect2( 103, 796, 59, 78 ), Rect2( 11, 796, 80, 79 ) ]
+}
+
+[sub_resource type="Animation" id=45]
+resource_name = "damage_full"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 796, 80, 79 ), Rect2( 103, 796, 59, 78 ), Rect2( 173, 796, 88, 82 ), Rect2( 274, 795, 94, 66 ), Rect2( 380, 796, 78, 93 ), Rect2( 470, 795, 47, 106 ), Rect2( 527, 795, 107, 43 ), Rect2( 644, 795, 73, 70 ), Rect2( 727, 796, 77, 80 ) ]
+}
+
+[sub_resource type="Animation" id=46]
+resource_name = "damage_on_ar"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 173, 796, 88, 82 ), Rect2( 274, 795, 94, 66 ), Rect2( 380, 796, 78, 93 ), Rect2( 470, 795, 47, 106 ), Rect2( 527, 795, 107, 43 ), Rect2( 644, 795, 73, 70 ), Rect2( 727, 796, 77, 80 ) ]
+}
+
+[sub_resource type="Animation" id=28]
+resource_name = "idle"
+length = 0.4
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 10, 38, 71, 84 ), Rect2( 92, 39, 72, 83 ), Rect2( 175, 39, 71, 85 ), Rect2( 92, 39, 72, 83 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Collision:shape:extents")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 31.5, 43.4583 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Collision:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, -0.541667 ) ]
+}
+
+[sub_resource type="Animation" id=47]
+resource_name = "in_floor"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ Rect2( 527, 795, 107, 43 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Collision:shape:extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 54, 21 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Collision:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0.666665, -1 ) ]
+}
+
+[sub_resource type="Animation" id=29]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 411, 62, 72 ), Rect2( 85, 411, 88, 93 ), Rect2( 187, 411, 82, 92 ) ]
+}
+
+[sub_resource type="Animation" id=30]
+resource_name = "jumpKick"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Rect2( 10, 1607, 146, 103 ) ]
+}
+
+[sub_resource type="Animation" id=31]
+resource_name = "jumpPunch"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 1450, 96, 117 ), Rect2( 118, 1450, 144, 81 ), Rect2( 272, 1450, 146, 95 ), Rect2( 11, 1450, 96, 117 ), Rect2( 118, 1450, 144, 81 ), Rect2( 272, 1450, 146, 95 ), Rect2( 11, 1450, 96, 117 ), Rect2( 118, 1450, 144, 81 ), Rect2( 272, 1450, 146, 95 ) ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "atack_move"
+} ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 130, 303.336 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("AttackBox/Collision:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 336.667, -130 ) ]
+}
+
+[sub_resource type="Animation" id=32]
+resource_name = "kick"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 1075, 98, 86 ), Rect2( 120, 1075, 125, 84 ) ]
+}
+
+[sub_resource type="Animation" id=33]
+resource_name = "punch"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 940, 75, 85 ), Rect2( 98, 940, 122, 85 ), Rect2( 230, 939, 100, 85 ), Rect2( 341, 940, 92, 87 ), Rect2( 444, 940, 106, 87 ), Rect2( 561, 939, 124, 97 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 87.7778, 150.001 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 336.667, -30 ) ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "basic_attack"
+}, {
+"args": [ 0.0 ],
+"method": "basic_attack"
+} ]
+}
+
+[sub_resource type="Animation" id=35]
+resource_name = "roll"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 12, 544, 81, 60 ), Rect2( 104, 544, 61, 82 ), Rect2( 176, 543, 82, 61 ), Rect2( 269, 544, 61, 82 ), Rect2( 12, 544, 81, 60 ), Rect2( 104, 544, 61, 82 ), Rect2( 176, 543, 82, 61 ), Rect2( 269, 544, 61, 82 ) ]
+}
+
+[sub_resource type="Animation" id=36]
+resource_name = "run"
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 10, 290, 97, 77 ), Rect2( 119, 291, 71, 74 ), Rect2( 201, 291, 101, 75 ), Rect2( 312, 290, 64, 82 ), Rect2( 201, 291, 101, 75 ), Rect2( 119, 291, 71, 74 ) ]
+}
+
+[sub_resource type="Animation" id=37]
+resource_name = "runKick"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Rect2( 10, 1321, 163, 90 ) ]
+}
+
+[sub_resource type="Animation" id=38]
+resource_name = "runPunch"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 1200, 97, 77 ), Rect2( 120, 1199, 70, 74 ), Rect2( 202, 1200, 149, 75 ), Rect2( 363, 1200, 76, 82 ) ]
+}
+
+[sub_resource type="Animation" id=44]
+resource_name = "special1"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 1748, 71, 90 ), Rect2( 94, 1755, 97, 83 ), Rect2( 203, 1749, 97, 83 ) ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "projectile"
+} ]
+}
+
+[sub_resource type="Animation" id=39]
+resource_name = "special2"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 1878, 112, 73 ), Rect2( 134, 1878, 140, 93 ), Rect2( 286, 1878, 130, 135 ), Rect2( 428, 1877, 82, 120 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 97.7778, 326.67 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 286.667, 80 ) ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "atack_move"
+} ]
+}
+
+[sub_resource type="Animation" id=40]
+resource_name = "special3"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 2053, 86, 71 ), Rect2( 108, 2052, 148, 98 ), Rect2( 268, 2053, 160, 90 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackBox/Collision:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 396.667, 166.667 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 134.444, 240.002 ) ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "basic_attack"
+} ]
+}
+
+[sub_resource type="Animation" id=41]
+resource_name = "super"
+length = 1.9
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 2190, 93, 85 ), Rect2( 115, 2190, 99, 85 ), Rect2( 226, 2190, 99, 85 ), Rect2( 337, 2190, 94, 84 ), Rect2( 443, 2190, 97, 84 ), Rect2( 551, 2211, 97, 85 ), Rect2( 663, 2198, 87, 91 ), Rect2( 11, 2308, 175, 142 ), Rect2( 198, 2308, 120, 142 ), Rect2( 330, 2308, 118, 142 ), Rect2( 460, 2308, 96, 142 ), Rect2( 568, 2309, 108, 142 ), Rect2( 690, 2308, 97, 143 ), Rect2( 798, 2309, 114, 142 ), Rect2( 19, 2468, 201, 190 ), Rect2( 243, 2479, 316, 290 ), Rect2( 21, 2812, 406, 306 ), Rect2( 469, 2814, 317, 298 ), Rect2( 18, 3153, 415, 314 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackBox/Collision:shape:extents")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.6, 0.7, 1.6, 1.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 148.889, 450.004 ), Vector2( 287.778, 700.006 ), Vector2( 668.889, 1610.01 ), Vector2( 515.556, 1334.83 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AttackBox/Collision:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.6, 0.7, 1.6, 1.7 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, -3.33336 ), Vector2( -10, -6.66668 ), Vector2( 6.66663, -49.9999 ), Vector2( -46.6666, 101.482 ) ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.6, 1.4, 1.5, 1.6, 1.7, 1.8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "basic_attack"
+}, {
+"args": [ 0.0 ],
+"method": "basic_attack"
+}, {
+"args": [ 0.0 ],
+"method": "basic_attack"
+}, {
+"args": [ 0.0 ],
+"method": "basic_attack"
+}, {
+"args": [ 0.0 ],
+"method": "basic_attack"
+}, {
+"args": [ 0.0 ],
+"method": "basic_attack"
+} ]
+}
+
+[sub_resource type="Animation" id=42]
+resource_name = "walk"
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Texture:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 11, 163, 72, 87 ), Rect2( 93, 163, 71, 89 ), Rect2( 175, 163, 73, 88 ), Rect2( 260, 163, 78, 87 ), Rect2( 175, 163, 73, 88 ), Rect2( 93, 163, 71, 89 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=19]
+extents = Vector2( 31.5, 43.4583 )
+
+[sub_resource type="RectangleShape2D" id=24]
+extents = Vector2( 0, 0 )
+
+[sub_resource type="RectangleShape2D" id=25]
+extents = Vector2( 30, 48 )
+
+[node name="Sutoman" type="KinematicBody2D"]
+scale = Vector2( 1.5, 1.5 )
+collision_layer = 2
+collision_mask = 7
+script = ExtResource( 1 )
+
+[node name="Texture" type="Sprite" parent="."]
+texture = ExtResource( 2 )
+region_enabled = true
+region_rect = Rect2( 10, 38, 71, 84 )
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+autoplay = "idle"
+anims/RESET = SubResource( 34 )
+anims/backdash = SubResource( 26 )
+anims/block = SubResource( 43 )
+anims/damage = SubResource( 27 )
+anims/damage_full = SubResource( 45 )
+anims/damage_on_ar = SubResource( 46 )
+anims/idle = SubResource( 28 )
+anims/in_floor = SubResource( 47 )
+anims/jump = SubResource( 29 )
+anims/jumpKick = SubResource( 30 )
+anims/jumpPunch = SubResource( 31 )
+anims/kick = SubResource( 32 )
+anims/punch = SubResource( 33 )
+anims/roll = SubResource( 35 )
+anims/run = SubResource( 36 )
+anims/runKick = SubResource( 37 )
+anims/runPunch = SubResource( 38 )
+anims/special1 = SubResource( 44 )
+anims/special2 = SubResource( 39 )
+anims/special3 = SubResource( 40 )
+anims/super = SubResource( 41 )
+anims/walk = SubResource( 42 )
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -0.541667 )
+shape = SubResource( 19 )
+
+[node name="ComboTime" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="HitCount" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="DamageCooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="BlockMaxTime" type="Timer" parent="."]
+one_shot = true
+
+[node name="Point" type="Position2D" parent="."]
+position = Vector2( 68, -23 )
+
+[node name="AttackBox" type="Area2D" parent="."]
+scale = Vector2( 0.1, 0.1 )
+collision_layer = 2
+collision_mask = 6
+input_pickable = false
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="AttackBox"]
+scale = Vector2( 3, 0.999991 )
+shape = SubResource( 24 )
+
+[node name="HitBox" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 2
+monitoring = false
+
+[node name="Collision" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource( 25 )
+
+[connection signal="animation_finished" from="Animation" to="." method="on_animation_finished"]
+[connection signal="timeout" from="ComboTime" to="." method="on_ComboTime_timeout"]
+[connection signal="timeout" from="HitCount" to="." method="on_HitCount_timeout"]
+[connection signal="timeout" from="DamageCooldown" to="." method="on_DamageCooldown_timeout"]
+[connection signal="timeout" from="BlockMaxTime" to="." method="_on_BlockMaxTime_timeout"]
+[connection signal="area_entered" from="AttackBox" to="." method="on_HitBox_area_entered"]
+[connection signal="area_exited" from="AttackBox" to="." method="on_HitBox_area_exited"]
